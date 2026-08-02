@@ -1,0 +1,33 @@
+# cloud-tier/cloud-gateway-kubeedge.yaml
+apiVersion: networking.istio.io/v1alpha3
+kind: Gateway
+metadata:
+  name: cloud-gateway
+  namespace: cloud-tier
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+    - port:
+        number: 80
+        name: http-cloud
+        protocol: HTTP
+      hosts:
+        - "cloud.research.local"
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: cloud-vs
+  namespace: cloud-tier
+spec:
+  hosts:
+    - "cloud.research.local"
+  gateways:
+    - cloud-gateway
+  http:
+    - route:
+        - destination:
+            host: cloud-echo-service.cloud-tier.svc.cluster.local
+            port:
+              number: 5678

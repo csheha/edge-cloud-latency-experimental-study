@@ -1,0 +1,23 @@
+PING 10.244.0.85 (10.244.0.85) 56(84) bytes of data.
+64 bytes from 10.244.0.85: icmp_seq=1 ttl=62 time=63.8 ms
+64 bytes from 10.244.0.85: icmp_seq=2 ttl=62 time=56.9 ms
+64 bytes from 10.244.0.85: icmp_seq=3 ttl=62 time=51.7 ms
+64 bytes from 10.244.0.85: icmp_seq=4 ttl=62 time=57.0 ms
+64 bytes from 10.244.0.85: icmp_seq=5 ttl=62 time=54.6 ms
+64 bytes from 10.244.0.85: icmp_seq=6 ttl=62 time=53.9 ms
+64 bytes from 10.244.0.85: icmp_seq=7 ttl=62 time=50.8 ms
+64 bytes from 10.244.0.85: icmp_seq=8 ttl=62 time=51.3 ms
+64 bytes from 10.244.0.85: icmp_seq=9 ttl=62 time=52.6 ms
+64 bytes from 10.244.0.85: icmp_seq=10 ttl=62 time=51.3 ms
+64 bytes from 10.244.0.85: icmp_seq=12 ttl=62 time=53.0 ms
+64 bytes from 10.244.0.85: icmp_seq=13 ttl=62 time=57.4 ms
+64 bytes from 10.244.0.85: icmp_seq=14 ttl=62 time=63.7 ms
+64 bytes from 10.244.0.85: icmp_seq=15 ttl=62 time=52.4 ms
+64 bytes from 10.244.0.85: icmp_seq=16 ttl=62 time=56.2 ms
+64 bytes from 10.244.0.85: icmp_seq=17 ttl=62 time=53.7 ms
+64 bytes from 10.244.0.85: icmp_seq=18 ttl=62 time=52.6 ms
+64 bytes from 10.244.0.85: icmp_seq=20 ttl=62 time=52.6 ms
+
+--- 10.244.0.85 ping statistics ---
+20 packets transmitted, 18 received, 10% packet loss, time 19139ms
+rtt min/avg/max/mdev = 50.799/54.758/63.762/3.744 ms

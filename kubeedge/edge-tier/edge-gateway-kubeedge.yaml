@@ -1,0 +1,33 @@
+# edge-tier/edge-gateway-kubeedge.yaml
+apiVersion: networking.istio.io/v1alpha3
+kind: Gateway
+metadata:
+  name: edge-gateway
+  namespace: edge-tier
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+    - port:
+        number: 80
+        name: http-edge
+        protocol: HTTP
+      hosts:
+        - "edge.research.local"
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: edge-vs
+  namespace: edge-tier
+spec:
+  hosts:
+    - "edge.research.local"
+  gateways:
+    - edge-gateway
+  http:
+    - route:
+        - destination:
+            host: edge-echo-service.edge-tier.svc.cluster.local
+            port:
+              number: 5678

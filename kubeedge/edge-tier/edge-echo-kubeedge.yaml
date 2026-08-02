@@ -1,0 +1,77 @@
+# edge-tier/edge-echo-kubeedge.yaml
+# Deploys the edge application onto the KubeEdge edge node (VM2)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edge-echo
+  namespace: edge-tier
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: edge-echo
+  template:
+    metadata:
+      labels:
+        app: edge-echo
+    spec:
+      # ── CRITICAL: Schedule on VM2 (the edge node) ─────────────────────
+      nodeSelector:
+        tier: edge
+ 
+      # KubeEdge edge nodes do not support all Kubernetes features.
+      # Tolerate the 'node-role.kubernetes.io/edge' taint if present.
+      tolerations:
+        - key: "node-role.kubernetes.io/edge"
+          operator: "Exists"
+          effect: "NoSchedule"
+ 
+      containers:
+ 
+      # ── MAIN APP ──────────────────────────────────────────────────────
+      - name: edge-echo
+        image: hashicorp/http-echo:latest
+        imagePullPolicy: IfNotPresent
+        args:
+          - "-text=hello from edge (VM2)"
+        ports:
+          - containerPort: 5678
+            hostPort: 5678
+        resources:
+          requests:
+            cpu: '100m'
+            memory: '64Mi'
+          limits:
+            cpu: '250m'     # Simulates edge device CPU constraint
+            memory: '128Mi' # Simulates edge device memory constraint
+ 
+      # ── NETEM SIDECAR ────────────────────────────────────────────────
+      - name: netem-sidecar
+        image: netem-sidecar:local
+        imagePullPolicy: Never
+        command: ["sleep","infinity"]
+        securityContext:
+          privileged: true   # Required for tc qdisc
+        resources:
+          requests:
+            cpu: '50m'
+            memory: '32Mi'
+          limits:
+            cpu: '100m'
+            memory: '64Mi'
+ 
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: edge-echo-service
+  namespace: edge-tier
+spec:
+  selector:
+    app: edge-echo
+  ports:
+    - protocol: TCP
+      port: 5678
+      targetPort: 5678
+      nodePort: 31001   # Fixed NodePort — access via VM2_IP:31001
+  type: NodePort

@@ -1,0 +1,15 @@
+# Create the edge namespace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: edge-tier
+  labels:
+    tier: edge
+---
+# Create the cloud namespace 
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloud-tier
+  labels:
+    tier: cloud

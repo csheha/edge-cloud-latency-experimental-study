@@ -1,0 +1,76 @@
+# cloud-tier/cloud-echo-kubeedge.yaml
+# Deploys the cloud application onto the Minikube cloud node (VM1)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-echo
+  namespace: cloud-tier
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-echo
+  template:
+    metadata:
+      labels:
+        app: cloud-echo
+    spec:
+      # ── Schedule on VM1 (cloud / minikube node) ───────────────────────
+      nodeSelector:
+        tier: cloud
+ 
+      containers:
+ 
+      # ── MAIN APP ──────────────────────────────────────────────────────
+      - name: cloud-echo
+        image: hashicorp/http-echo:latest
+        imagePullPolicy: IfNotPresent
+        args:
+          - "-text=hello from cloud (VM1)"
+        ports:
+          - containerPort: 5678
+            hostPort: 5678
+        resources:
+          requests:
+            cpu: '250m'
+            memory: '128Mi'
+          limits:
+            cpu: '1000m'    # Full CPU — simulates cloud power
+            memory: '512Mi'
+ 
+      # ── NETEM SIDECAR ────────────────────────────────────────────────
+      - name: netem-sidecar
+        image: alpine:latest
+        imagePullPolicy: IfNotPresent
+        command: ["/bin/sh"]
+        args:
+          - "-c"
+          - |
+            apk add --no-cache iproute2 && \
+            echo 'Cloud netem sidecar ready on VM1...' && \
+            sleep infinity
+        securityContext:
+          privileged: true
+        resources:
+          requests:
+            cpu: '50m'
+            memory: '32Mi'
+          limits:
+            cpu: '100m'
+            memory: '64Mi'
+ 
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-echo-service
+  namespace: cloud-tier
+spec:
+  selector:
+    app: cloud-echo
+  ports:
+    - protocol: TCP
+      port: 5678
+      targetPort: 5678
+      nodePort: 31002   # Fixed NodePort — access via VM1_IP:31002
+  type: NodePort

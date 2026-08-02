@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Cloud vs. Edge Latency Performance on KubeEdge"
+abstract: >
+  Research project measuring and comparing latency and performance between
+  cloud-tier and edge-tier workloads using a real two-VM KubeEdge deployment,
+  with Istio for ingress routing and k6 / Prometheus / Grafana for load testing
+  and monitoring. Three latency types (end-to-end, pod-to-pod, ingress) are
+  evaluated across 12 injected delay / packet-loss scenarios.
+authors:
+  - family-names: "Shehani"
+    given-names: "D.G. Chanudi"
+    affiliation: "Sabaragamuwa University of Sri Lanka, Faculty of Computing"
+keywords:
+  - edge computing
+  - cloud computing
+  - KubeEdge
+  - Kubernetes
+  - latency
+  - performance benchmarking
+  - Istio
+  - k6
+license: MIT
+repository-code: "https://github.com/your-username/latency-performance-cloud-vs-edge-kubernetes"
+type: software
+date-released: "2026-08-02"
